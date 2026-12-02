@@ -1147,3 +1147,27 @@ html[data-scale="large"] .hl-grid { grid-template-columns: 1fr; }
 .tc-cue { font-size: 1.25rem; min-height: 2.5em; }
 .tc-line { min-height: 3em; font-size: 1rem; }
 .tc-pad { max-width: 160px; }
+
+/* ---------- 柑仔店糖果歸位（v22） ---------- */
+.cd-shelf { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; }
+.cd-shelf .cd-candy { width: 64px; height: auto; }
+.cd-shelf.big .cd-candy { width: 78px; }
+.cd-tile-art { display: flex; flex-direction: column; align-items: center; gap: 0; width: 72px; }
+.cd-tile-art .cd-candy { width: 60px; height: auto; margin: -3px 0; }
+.cd-level { margin: 0; font-size: 1.05rem; }
+.cd-level b { color: #9E2F1D; }
+.cd-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .6rem .45rem; padding: .4rem 0 .2rem; }
+.cd-jar { position: relative; display: flex; flex-direction: column; align-items: stretch; min-height: 232px; min-width: 64px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.cd-lid { display: block; height: 14px; margin: 0 14%; border: 2px solid #3B3A33; border-bottom: 0; border-radius: 8px 8px 0 0; background: #E36F57; }
+.cd-glass { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 10px 4px 8px; border: 2.5px solid #3B3A33; border-radius: 10px 10px 22px 22px; background: rgba(214, 236, 238, .55); box-shadow: inset 6px 0 0 rgba(255, 255, 255, .5); transition: transform .15s, box-shadow .15s; }
+.cd-slot { display: grid; place-items: center; height: 46px; transition: transform .18s; }
+.cd-slot .cd-candy { width: 100%; max-width: 76px; height: auto; }
+.cd-slot.lift { transform: translateY(-14px); }
+.cd-jar.picked .cd-glass { box-shadow: 0 0 0 4px #F2BE2E, inset 6px 0 0 rgba(255, 255, 255, .5); }
+.cd-jar.full .cd-glass { background: rgba(214, 238, 214, .8); }
+.cd-jar.full .cd-lid { background: #3E9B5B; }
+.cd-jar.hint .cd-glass { box-shadow: 0 0 0 4px #3C74C4, inset 6px 0 0 rgba(255, 255, 255, .5); animation: cdPulse 1s ease-in-out 3; }
+@keyframes cdPulse { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .cd-slot, .cd-glass { transition: none; } .cd-jar.hint .cd-glass { animation: none; } }
+.cd-tools { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.cd-tools .btn[disabled] { opacity: .45; }

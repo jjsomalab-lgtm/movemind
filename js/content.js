@@ -414,7 +414,42 @@ export const IDIOM_QUIZ = [
   { q: '身強體健', options: ['強身健體', '體貼入微', '健步如飛'], answer: 2 },
 ];
 // 遊戲點數：和其他點數一起累積，可以換寵物點心；每天有上限，避免一直按
-export const GAME_POINTS = { fortune: 1, cardRight: 2, cardTry: 1, quiz: 1, quizDailyMax: 5 };
+export const GAME_POINTS = { fortune: 1, cardRight: 2, cardTry: 1, quiz: 1, quizDailyMax: 5, candy: 1, candyDailyMax: 3 };
+
+// ---------- 柑仔店糖果歸位（v22）：把同顏色的糖果放回同一個罐子 ----------
+// 通用的「顏色分類」機制，糖果、罐子、柑仔店插畫全部原創 SVG。每種糖果另有記號，分不清顏色也能玩。
+export const CANDY_GAME = {
+  name: '柑仔店糖果歸位',
+  tagline: '同顏色的糖果，放回同一個罐子',
+  intro: '老闆娘把糖果弄亂了！請幫忙把同一種顏色的糖果，放回同一個罐子裡。先點一個罐子，最上面的糖果會跳起來；再點另一個罐子，糖果就會放進去。',
+  rule: '糖果只能放在空罐子，或放在同樣顏色的糖果上面。一個罐子最多放 4 顆。',
+  // 每一關：幾種糖果、幾個空罐子
+  levels: [
+    { name: '第一關・試試看', colors: 3, empty: 2 },
+    { name: '第二關・開店囉', colors: 4, empty: 2 },
+    { name: '第三關・生意興隆', colors: 5, empty: 2 },
+    { name: '第四關・過年辦年貨', colors: 6, empty: 2 },
+  ],
+  // 糖果：顏色＋記號（記號讓分不清顏色的人也能玩）
+  candies: [
+    { id: 'red', name: '紅色', fill: '#D9473A', mark: 'heart' },
+    { id: 'yellow', name: '黃色', fill: '#F2BE2E', mark: 'star' },
+    { id: 'green', name: '綠色', fill: '#3E9B5B', mark: 'leaf' },
+    { id: 'blue', name: '藍色', fill: '#3C74C4', mark: 'drop' },
+    { id: 'purple', name: '紫色', fill: '#8A52B8', mark: 'flower' },
+    { id: 'orange', name: '橘色', fill: '#EE8A2F', mark: 'sun' },
+  ],
+  say: {
+    pick: '拿起來了，再點要放的罐子。',
+    put: ['放好了！', '很好！', '對了！'],
+    cannot: '這裡放不下喔：要放在空罐子，或同顏色的糖果上面。',
+    full: '這一罐都是同一種了，好整齊！',
+    hint: '試試看亮起來的這兩個罐子。',
+    noHint: '目前沒有可以移的步數了，按「回上一步」或「重新排」就好。',
+    done: '全部歸位了！柑仔店好整齊，謝謝你的幫忙！',
+  },
+  note: '沒有計時、沒有排名，慢慢來就好。可以隨時按「回上一步」。玩完記得站起來伸伸懶腰。',
+};
 
 // ---------- 心動療癒站（v20）：六種溫和的療癒方式 ----------
 // 說明：這裡提供陪伴與放鬆，不是醫療、不是治療；每段結束都不宣稱任何療效。

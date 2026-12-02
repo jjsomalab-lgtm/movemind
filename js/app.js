@@ -18,6 +18,7 @@ import { findParks, bearingText, walkMinutes, gmapsWalkURL } from './places.js';
 import { lineURL, smsURL, weeklyText, helpText, nativeShare, lineOaChatURL } from './share.js';
 import { registerJourney, homeCard as journeyHomeCard } from './journey.js';
 import { registerGames, homeCard as gamesHomeCard, restButton, gamesBack, gameTiles } from './games.js';
+import { registerCandy, candyTile } from './candy.js';
 import { registerHealing, healCard } from './healing.js';
 
 const $ = sel => document.querySelector(sel);
@@ -73,7 +74,7 @@ function header(title, { back = null } = {}) {
 }
 
 // 六大場景：首頁、心靈湖畔、活力森林、歡樂老街（散步＋遊戲）、知識花園、我的綠洲
-const TAB_OF = { heal: 'lake', activities: 'forest', walk: 'plaza', walking: 'plaza', games: 'plaza', fortune: 'plaza', album: 'plaza', quiz: 'plaza', garden: 'oasis', week: 'oasis' };
+const TAB_OF = { heal: 'lake', activities: 'forest', walk: 'plaza', walking: 'plaza', games: 'plaza', fortune: 'plaza', album: 'plaza', quiz: 'plaza', candy: 'plaza', candyPlay: 'plaza', garden: 'oasis', week: 'oasis' };
 function nav(active) {
   active = TAB_OF[active] || active;
   const items = [['today', '首頁', 'home'], ['lake', '心靈湖畔', 'lake'], ['forest', '活力森林', 'forest'], ['plaza', '歡樂老街', 'lantern'], ['knowledge', '知識花園', 'book'], ['oasis', '我的綠洲', 'tree']];
@@ -112,7 +113,7 @@ function voicePill() {
   return `<div class="voice-pill"><button data-act="enableVoice">🔊 點一下，開啟語音朗讀</button><button class="x" data-act="dismissVoice" aria-label="先不用語音">×</button></div>`;
 }
 
-export const APP_VERSION = 'v21 雙手充電（2026-11-24）';
+export const APP_VERSION = 'v22 柑仔店糖果歸位（2026-12-02）';
 
 // 每個畫面屬於哪個場景：決定背景氛圍與重點色
 const SCENE_OF = {
@@ -121,7 +122,7 @@ const SCENE_OF = {
   plaza: 'plaza', walk: 'plaza', walking: 'plaza',
   knowledge: 'knowledge', card: 'knowledge',
   journey: 'oasis', journeyRoll: 'oasis', journeyCard: 'oasis', journeyReward: 'oasis', journeyBook: 'oasis', journeyShop: 'oasis',
-  games: 'plaza', fortune: 'plaza', album: 'plaza', quiz: 'plaza',
+  games: 'plaza', fortune: 'plaza', album: 'plaza', quiz: 'plaza', candy: 'plaza', candyPlay: 'plaza',
   oasis: 'oasis', garden: 'oasis', week: 'oasis', reward: 'oasis', postcard: 'oasis', settings: 'oasis',
 };
 
@@ -137,7 +138,7 @@ function petals(n = 16) {
 }
 
 // 心動夥伴：每一頁都在，依畫面說不同的話；點寵物進小屋；按住麥克風跟牠說話
-const NO_PET = ['heal_touchRun', 'welcome', 'petPick', 'place', 'setupWith', 'screening', 'screenResult', 'help', 'stopToday', 'coach', 'store'];
+const NO_PET = ['heal_touchRun', 'candyPlay', 'welcome', 'petPick', 'place', 'setupWith', 'screening', 'screenResult', 'help', 'stopToday', 'coach', 'store'];
 function petName() { const p = S.get().profile; return p.petType ? (p.petName || PETS[p.petType].name) : '小夥伴'; }
 function petCall() { const p = S.get().profile; return p.petCall || p.name || '你'; }
 function petBar() { return ''; }
@@ -813,6 +814,7 @@ screens.plaza = () => {
     </section>
     <h3 class="plaza-h">${icon('lantern')} 動腦遊戲 <span>坐著就能玩</span></h3>
     ${gameTiles()}
+    ${candyTile()}
     <p class="note">遊戲點數和運動點數一起累積，可以換${esc(petName())}的點心。沒有排名，玩得開心最重要。</p>
     ${sayBtn(intro)}
   `, { tab: 'plaza' });
@@ -2374,6 +2376,7 @@ setInterval(() => {
 // ---------- 迺台灣（js/journey.js） ----------
 registerJourney({ screens, page, go, speak, sayBtn, petals, petSVG, petName, lineURL });
 registerGames({ screens, page, go, speak, sayBtn, petals, petName, canListen, listenOnce, run });
+registerCandy({ screens, page, go, speak, sayBtn, petals });
 registerHealing({ screens, page, go, speak, sayBtn, petals, petName, canListen, listenOnce, run });
 
 // ---------- 啟動 ----------
